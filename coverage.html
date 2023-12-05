@@ -1,0 +1,1052 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>one: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/codelabs/gobank/cmd/tui/one/main.go (0.0%)</option>
+				
+				<option value="file1">github.com/codelabs/gobank/lib/v1/adt/node.go (100.0%)</option>
+				
+				<option value="file2">github.com/codelabs/gobank/lib/v1/adt/queue.go (100.0%)</option>
+				
+				<option value="file3">github.com/codelabs/gobank/lib/v1/adt/stack.go (100.0%)</option>
+				
+				<option value="file4">github.com/codelabs/gobank/lib/v1/adt/treetraversal.go (94.6%)</option>
+				
+				<option value="file5">github.com/codelabs/gobank/lib/v1/applns/postfixeval.go (97.8%)</option>
+				
+				<option value="file6">github.com/codelabs/gobank/lib/v1/linkedlist/node.go (50.0%)</option>
+				
+				<option value="file7">github.com/codelabs/gobank/lib/v1/linkedlist/sll.go (98.2%)</option>
+				
+				<option value="file8">github.com/codelabs/gobank/lib/v1/sorting/bubblesort.go (100.0%)</option>
+				
+				<option value="file9">github.com/codelabs/gobank/lib/v1/sorting/insertionsort.go (100.0%)</option>
+				
+				<option value="file10">github.com/codelabs/gobank/lib/v1/sorting/selectionsort.go (100.0%)</option>
+				
+				<option value="file11">github.com/codelabs/gobank/lib/v1/utils/swap.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package main
+
+import (
+        "github.com/gdamore/tcell/v2"
+        "github.com/rivo/tview"
+)
+
+type Contact struct {
+        firstName   string
+        lastName    string
+        email       string
+        phoneNumber string
+        state       string
+        business    bool
+}
+
+var contacts []Contact
+
+var app = tview.NewApplication()
+var text = tview.NewTextView().
+        SetTextColor(tcell.ColorGreen).
+        SetText("(q) to quit")
+
+func main() <span class="cov0" title="0">{
+        if err := app.SetRoot(text, true).EnableMouse(true).Run(); err != nil </span><span class="cov0" title="0">{
+                panic(err)</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package adt
+
+import (
+        "cmp"
+        "fmt"
+)
+
+// Node represents a single node in linked list representation.
+type Node[T any] struct {
+        data T
+        next *Node[T]
+}
+
+// NewNode creates an instance of Node with the data provided.
+func NewNode[T any](data T) *Node[T] <span class="cov8" title="1">{
+        return &amp;Node[T]{
+                data: data,
+                next: nil,
+        }
+}</span>
+
+// Data returns the data from the Node.
+func (n *Node[T]) Data() T <span class="cov8" title="1">{
+        return n.data
+}</span>
+
+// Display displays the node to the console.
+func (n *Node[T]) Display() <span class="cov8" title="1">{
+        fmt.Printf("%+v\n", n)
+}</span>
+
+// TreeNode represents a node in a tree data structure.
+type TreeNode[T cmp.Ordered] struct {
+        data  T
+        left  *TreeNode[T]
+        right *TreeNode[T]
+}
+
+func NewTreeNode[T cmp.Ordered](data T) *TreeNode[T] <span class="cov8" title="1">{
+        return &amp;TreeNode[T]{
+                data:  data,
+                left:  nil,
+                right: nil,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package adt
+
+import (
+        "errors"
+        "fmt"
+)
+
+// Queue like Stack, is also an abstract data structure.
+// The thing that makes queue different from stack is that a queue is open at both its ends.
+// Hence, it follows FIFO (First-In-First-Out) structure, i.e. the data item inserted first will also be accessed first.
+// The data is inserted into the queue through one end and deleted from it using the other end.
+type Queue[T any] struct {
+        front *Node[T]
+        rear  *Node[T]
+        next  *Node[T]
+        size  uint
+}
+
+// NewQueue creates an empty queue.
+func NewQueue[T any]() *Queue[T] <span class="cov8" title="1">{
+        return &amp;Queue[T]{
+                front: nil,
+                rear:  nil,
+                next:  nil,
+        }
+}</span>
+
+// IsEmpty checks if queue is empty or not.
+func (q *Queue[T]) IsEmpty() bool <span class="cov8" title="1">{
+        return q.rear == nil &amp;&amp; q.front == nil &amp;&amp; q.size == 0
+}</span>
+
+// Size returns the size of the queue.
+func (q *Queue[T]) Size() uint <span class="cov8" title="1">{
+        return q.size
+}</span>
+
+// Display prints the queue to the console
+func (q *Queue[T]) Display() <span class="cov8" title="1">{
+        if q.IsEmpty() </span><span class="cov8" title="1">{
+                fmt.Println("queue is empty")
+                return
+        }</span>
+
+        <span class="cov8" title="1">node := q.front
+        for </span><span class="cov8" title="1">{
+                node.Display()
+                if node.next == nil </span><span class="cov8" title="1">{
+                        break</span>
+                }
+                <span class="cov8" title="1">node = node.next</span>
+        }
+}
+
+// Front returns the front node in the queue, w/o deleting it.
+// If Queue is empty, then it will return nil.
+func (q *Queue[T]) Front() T <span class="cov8" title="1">{
+        if q.IsEmpty() </span><span class="cov8" title="1">{
+                var nothing T
+                return nothing
+        }</span>
+        <span class="cov8" title="1">return q.front.data</span>
+}
+
+// Rear returns the rear node in the queue, w/o deleting it.
+// If Queue is empty, then it will return nil.
+func (q *Queue[T]) Rear() T <span class="cov8" title="1">{
+        if q.IsEmpty() </span><span class="cov8" title="1">{
+                var nothing T
+                return nothing
+        }</span>
+        <span class="cov8" title="1">return q.rear.data</span>
+}
+
+// EnQueue is a data manipulation operation that inserts an element into the queue.
+func (q *Queue[T]) EnQueue(data T) <span class="cov8" title="1">{
+
+        // node to insert
+        node := NewNode[T](data)
+
+        // If queue is empty, both front and rear point to same node.
+        if q.IsEmpty() </span><span class="cov8" title="1">{
+                q.front = node
+                q.rear = node
+                q.size++
+                return
+        }</span>
+
+        <span class="cov8" title="1">node.next = q.front
+        q.front = node
+        q.size++</span>
+}
+
+// DeQueue is a data manipulation operation that removes an element from the queue and returns it.
+// If the queue is empty, it sets error.
+func (q *Queue[T]) DeQueue() (T, error) <span class="cov8" title="1">{
+
+        if q.IsEmpty() </span><span class="cov8" title="1">{
+                var nothing T
+                return nothing, errors.New("queue is empty")
+        }</span>
+
+        // traverse to penultimate node
+        <span class="cov8" title="1">node := q.front
+        count := 1
+        for </span><span class="cov8" title="1">{
+                if uint(count) == q.Size()-1 </span><span class="cov8" title="1">{
+                        break</span>
+                }
+                <span class="cov8" title="1">node = node.next
+                count++</span>
+        }
+
+        // Grab the last node and unlink it from queue, by pointing rear to
+        // penultimate node
+        <span class="cov8" title="1">lastNode := node.next
+        node.next = nil
+        q.rear = node
+        q.size--
+        return lastNode.Data(), nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package adt
+
+import (
+        "errors"
+        "fmt"
+)
+
+// Stack represents the abstract data structure stack.
+// It uses linked list representation to maintain the stack.
+type Stack[T any] struct {
+        top  *Node[T]
+        size uint
+}
+
+// NewStack creates an empty stack.
+func NewStack[T any]() *Stack[T] <span class="cov8" title="1">{
+        return &amp;Stack[T]{top: nil}
+}</span>
+
+// Size returns the size of the stack.
+func (s *Stack[T]) Size() uint <span class="cov8" title="1">{
+        return s.size
+}</span>
+
+// IsEmpty checks if the stack is empty or not.
+// This is called when performing any of Push, Pop and Display operations.
+func (s *Stack[T]) IsEmpty() bool <span class="cov8" title="1">{
+        return s.top == nil &amp;&amp; s.Size() == 0
+}</span>
+
+// Top returns the top element from the stack, w/o deleting it.
+func (s *Stack[T]) Top() T <span class="cov8" title="1">{
+        return s.top.data
+}</span>
+
+// Push pushes new element to top of the stack.
+func (s *Stack[T]) Push(data T) <span class="cov8" title="1">{
+
+        node := NewNode[T](data)
+
+        if s.IsEmpty() </span><span class="cov8" title="1">{
+                s.top = node
+                s.size++
+                return
+        }</span>
+
+        <span class="cov8" title="1">currentTop := s.top
+        node.next = currentTop
+        s.top = node
+        s.size++
+        return</span>
+}
+
+// Pop removes the top node from the stack and returns it.
+func (s *Stack[T]) Pop() (T, error) <span class="cov8" title="1">{
+
+        if s.IsEmpty() </span><span class="cov8" title="1">{
+                var nothing T
+                return nothing, errors.New("stack is empty")
+        }</span>
+
+        <span class="cov8" title="1">poppedNode := s.top
+        s.top = poppedNode.next
+        poppedNode.next = nil
+        s.size--
+        return poppedNode.Data(), nil</span>
+}
+
+// Display prints the stack to the console.
+func (s *Stack[T]) Display() <span class="cov8" title="1">{
+        if s.IsEmpty() </span><span class="cov8" title="1">{
+                fmt.Println("stack is empty")
+                return
+        }</span>
+
+        <span class="cov8" title="1">node := s.top
+        for </span><span class="cov8" title="1">{
+                node.Display()
+                if node.next == nil </span><span class="cov8" title="1">{
+                        break</span>
+                }
+                <span class="cov8" title="1">node = node.next</span>
+        }
+
+        <span class="cov8" title="1">return</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package adt
+
+import (
+        "cmp"
+        "fmt"
+)
+
+type Tree[T cmp.Ordered] struct {
+        root  *TreeNode[T]
+        level int
+}
+
+type TraversalType int
+
+const (
+        PreOrder TraversalType = iota
+        InOrder
+        PostOrder
+)
+
+// NewBinaryTree creates an empty tree.
+func NewBinaryTree[T cmp.Ordered]() *Tree[T] <span class="cov8" title="1">{
+        return &amp;Tree[T]{root: nil}
+}</span>
+
+func (t *Tree[T]) IsEmpty() bool <span class="cov8" title="1">{
+        return t.root == nil
+}</span>
+
+// Insert inserts data into the tree.
+func (t *Tree[T]) Insert(data T) <span class="cov8" title="1">{
+
+        node := NewTreeNode[T](data)
+
+        // if tree is empty, point root to the node
+        if t.IsEmpty() </span><span class="cov8" title="1">{
+                t.root = node
+                return
+        }</span>
+
+        <span class="cov8" title="1">var (
+                current              = t.root
+                parent  *TreeNode[T] = nil
+        )
+
+        for </span><span class="cov8" title="1">{
+                parent = current
+                if node.data &lt; parent.data </span><span class="cov8" title="1">{
+                        current = current.left
+                        if current == nil </span><span class="cov8" title="1">{
+                                parent.left = node
+                                return
+                        }</span>
+                } else<span class="cov8" title="1"> {
+                        current = current.right
+                        if current == nil </span><span class="cov8" title="1">{
+                                parent.right = node
+                                return
+                        }</span>
+                }
+        }
+}
+
+// Traverse prints the tree data based on TraversalType.
+func (t *Tree[T]) Traverse(tType TraversalType) <span class="cov8" title="1">{
+
+        if t.IsEmpty() </span><span class="cov0" title="0">{
+                fmt.Println("tree is empty")
+                return
+        }</span>
+
+        <span class="cov8" title="1">switch tType </span>{
+        case InOrder:<span class="cov8" title="1">
+                inOrder(t.root)</span>
+        case PreOrder:<span class="cov8" title="1">
+                preOrder(t.root)</span>
+        case PostOrder:<span class="cov8" title="1">
+                postOrder(t.root)</span>
+        }
+}
+
+func inOrder[T cmp.Ordered](root *TreeNode[T]) <span class="cov8" title="1">{
+        if root != nil </span><span class="cov8" title="1">{
+                inOrder[T](root.left)
+                fmt.Printf("%v ", root.data)
+                inOrder[T](root.right)
+        }</span>
+}
+
+func preOrder[T cmp.Ordered](root *TreeNode[T]) <span class="cov8" title="1">{
+        if root != nil </span><span class="cov8" title="1">{
+                fmt.Printf("%v ", root.data)
+                preOrder[T](root.left)
+                preOrder[T](root.right)
+        }</span>
+}
+
+func postOrder[T cmp.Ordered](root *TreeNode[T]) <span class="cov8" title="1">{
+        if root != nil </span><span class="cov8" title="1">{
+                postOrder[T](root.left)
+                postOrder[T](root.right)
+                fmt.Printf("%v ", root.data)
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package applns
+
+import (
+        "github.com/codelabs/gobank/lib/v1/adt"
+        "strings"
+)
+
+type Operator string
+
+const (
+        plus             Operator = "+"
+        minus            Operator = "-"
+        multiplication   Operator = "*"
+        division         Operator = "/"
+        exponent         Operator = "^"
+        openParenthesis  Operator = "("
+        closeParenthesis Operator = ")"
+        pound            Operator = "#"
+)
+
+// operatorPrecedence returns the precedence value for an Operator.
+func operatorPrecedence(op string) int <span class="cov8" title="1">{
+
+        var precedence int
+
+        switch Operator(op) </span>{
+        case pound:<span class="cov8" title="1">
+                precedence = 1</span>
+        case plus, minus:<span class="cov8" title="1">
+                precedence = 2</span>
+        case multiplication, division:<span class="cov8" title="1">
+                precedence = 3</span>
+        case openParenthesis, closeParenthesis, exponent:<span class="cov8" title="1">
+                precedence = 4</span>
+        }
+
+        <span class="cov8" title="1">return precedence</span>
+}
+
+// isOperator returns true if selected symbol is one of the Operator, otherwise false.
+func isOperator(symbol string) bool <span class="cov8" title="1">{
+        switch Operator(symbol) </span>{
+        case plus, minus, multiplication, division, exponent, openParenthesis, closeParenthesis, pound:<span class="cov8" title="1">
+                return true</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+// ConvertToPostFix converts the infix expression to postfix expression and returns it.
+func ConvertToPostFix(infix string) string <span class="cov8" title="1">{
+
+        postfix := make([]string, 0)
+        input := strings.Split(infix, "")
+        stack := adt.NewStack[string]()
+
+        for _, symbol := range input </span><span class="cov8" title="1">{
+
+                // Push to stack if symbol is (
+                if symbol == string(openParenthesis) </span><span class="cov8" title="1">{
+                        stack.Push(symbol)
+                        continue</span>
+                }
+
+                // If symbol is ), pop from stack until we encounter (.
+                // Append popped symbol to postfix string, ignoring both ( and ).
+                <span class="cov8" title="1">if symbol == string(closeParenthesis) </span><span class="cov8" title="1">{
+                        for </span><span class="cov8" title="1">{
+                                if stack.IsEmpty() </span><span class="cov0" title="0">{
+                                        break</span>
+                                }
+                                <span class="cov8" title="1">operator, _ := stack.Pop()
+                                if operator == string(openParenthesis) </span><span class="cov8" title="1">{
+                                        break</span>
+                                }
+                                <span class="cov8" title="1">postfix = append(postfix, operator)</span>
+                        }
+                        <span class="cov8" title="1">continue</span>
+                }
+
+                // If symbol is not operator, just append to postfix string
+                <span class="cov8" title="1">if !isOperator(symbol) </span><span class="cov8" title="1">{
+                        postfix = append(postfix, symbol)
+                        continue</span>
+                }
+
+                // If stack is empty, just push to stack
+                <span class="cov8" title="1">if stack.IsEmpty() </span><span class="cov8" title="1">{
+                        stack.Push(symbol)
+                        continue</span>
+                }
+
+                // If top of stack has higher precedence than current symbol,
+                // pop from stack and append to postfix string.
+                // Repeat this until top of stack has lesser precedence or till stack becomes empty.
+                <span class="cov8" title="1">for </span><span class="cov8" title="1">{
+
+                        if stack.IsEmpty() </span><span class="cov8" title="1">{
+                                break</span>
+                        }
+
+                        <span class="cov8" title="1">top := stack.Top()
+
+                        if top != "(" &amp;&amp; operatorPrecedence(top) &gt; operatorPrecedence(symbol) </span><span class="cov8" title="1">{
+                                operator, _ := stack.Pop()
+                                postfix = append(postfix, operator)
+                        }</span> else<span class="cov8" title="1"> {
+                                break</span>
+                        }
+                }
+
+                // if top of stack has lesser precedence than symbol, push to stack
+                <span class="cov8" title="1">stack.Push(symbol)</span>
+        }
+
+        // When all the symbols from input are processed, whatever left in
+        // the stack pop it and append to postfix string
+        <span class="cov8" title="1">for !stack.IsEmpty() </span><span class="cov8" title="1">{
+                operator, _ := stack.Pop()
+                postfix = append(postfix, operator)
+        }</span>
+
+        <span class="cov8" title="1">return strings.Join(postfix, "")</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package linkedlist
+
+import "fmt"
+
+// Node represents a node in a single or double linked list.
+type Node struct {
+        data int
+        next *Node
+        prev *Node
+}
+
+// PrintSingleLL prints a node.
+func (n *Node) PrintSingleLL() <span class="cov8" title="1">{
+        fmt.Printf("| %d | %+v |\n", n.data, n.next)
+}</span>
+
+func (n *Node) PrintDoubleLL() <span class="cov0" title="0">{
+        fmt.Printf("| %+v | %d | %+v |\n", n.prev, n.data, n.next)
+}</span>
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package linkedlist
+
+import (
+        "errors"
+        "fmt"
+)
+
+// Single represents a single linked list.
+type Single struct {
+        size int
+        head *Node
+}
+
+// NewSingleLinkedList creates an empty single linked list.
+func NewSingleLinkedList() *Single <span class="cov8" title="1">{
+        return &amp;Single{head: nil}
+}</span>
+
+// Length returns the length of the list.
+func (s *Single) Length() int <span class="cov8" title="1">{
+        return s.size
+}</span>
+
+// IsEmpty checks if the list is empty or not.
+func (s *Single) IsEmpty() bool <span class="cov8" title="1">{
+        return s.head == nil &amp;&amp; s.Length() == 0
+}</span>
+
+// incrementLength increases the size of the list by 1.
+func (s *Single) incrementLength() <span class="cov8" title="1">{
+        s.size++
+}</span>
+
+// decrementLength decreases the size of the list by 1.
+func (s *Single) decrementLength() <span class="cov8" title="1">{
+        s.size--
+}</span>
+
+// Insert inserts the data to the end of the list.
+// This is opposite to InsertAtBegin, which inserts at beginning.
+func (s *Single) Insert(data int) <span class="cov8" title="1">{
+        node := &amp;Node{
+                data: data,
+                next: nil,
+        }
+
+        // First element
+        if s.IsEmpty() </span><span class="cov8" title="1">{
+                s.head = node
+                s.incrementLength()
+                return
+        }</span>
+
+        // traverse to last element
+        <span class="cov8" title="1">lastNode := s.head
+        for lastNode.next != nil </span><span class="cov8" title="1">{
+                lastNode = lastNode.next
+        }</span>
+
+        // insert
+        <span class="cov8" title="1">lastNode.next = node
+        s.incrementLength()</span>
+}
+
+// Print prints list to the console.
+func (s *Single) Print() <span class="cov8" title="1">{
+        if s.IsEmpty() </span><span class="cov8" title="1">{
+                fmt.Println("list is empty")
+                return
+        }</span>
+
+        <span class="cov8" title="1">fmt.Printf("H -&gt; %v\n", s.head)
+        node := s.head
+        for </span><span class="cov8" title="1">{
+                node.PrintSingleLL()
+                if node.next == nil </span><span class="cov8" title="1">{
+                        break</span>
+                }
+                <span class="cov8" title="1">node = node.next</span>
+        }
+        <span class="cov8" title="1">fmt.Println("")</span>
+}
+
+// InsertAtBeginning inserts the data to the beginning of the list.
+// This is opposite to Insert, which inserts at the end.
+func (s *Single) InsertAtBeginning(data int) <span class="cov8" title="1">{
+
+        // When list is empty, we can just use Insert.
+        if s.IsEmpty() </span><span class="cov0" title="0">{
+                s.Insert(data)
+                return
+        }</span>
+
+        <span class="cov8" title="1">currentNode := s.head
+        newNode := &amp;Node{
+                data: data,
+                next: currentNode,
+        }
+
+        s.head = newNode
+        s.incrementLength()</span>
+}
+
+// InsertAt inserts the data into a specified position.
+// Returns error, if the specified position is invalid. Position 1 is considered as beginning of the list.
+func (s *Single) InsertAt(data int, position int) error <span class="cov8" title="1">{
+
+        if position &gt; s.Length() </span><span class="cov8" title="1">{
+                return errors.New("invalid position, exceeded length of the list")
+        }</span>
+
+        // Insert at beginning if position is 1
+        <span class="cov8" title="1">if position == 1 </span><span class="cov8" title="1">{
+                s.InsertAtBeginning(data)
+                return nil
+        }</span>
+
+        // To insert at specific position, we have to traverse to that position and insert
+        <span class="cov8" title="1">node := s.head
+        index := 1
+
+        for </span><span class="cov8" title="1">{
+
+                if index == position-1 </span><span class="cov8" title="1">{
+                        break</span>
+                }
+
+                <span class="cov8" title="1">node = node.next
+                index++</span>
+        }
+
+        <span class="cov8" title="1">newNode := &amp;Node{
+                data: data,
+                next: node.next,
+        }
+        node.next = newNode
+        s.incrementLength()
+        return nil</span>
+}
+
+// Search searches for the specified data in the list.
+func (s *Single) Search(data int) bool <span class="cov8" title="1">{
+        if s.IsEmpty() </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">node := s.head
+        found := false
+        for </span><span class="cov8" title="1">{
+
+                if node.data == data </span><span class="cov8" title="1">{
+                        found = true
+                        break</span>
+                }
+
+                <span class="cov8" title="1">if node.next == nil </span><span class="cov8" title="1">{
+                        break</span>
+                }
+
+                <span class="cov8" title="1">node = node.next</span>
+        }
+
+        <span class="cov8" title="1">return found</span>
+}
+
+// DeleteAtEnd removes the last node from the list and returns it.
+// Returns nil if list is empty.
+func (s *Single) DeleteAtEnd() *Node <span class="cov8" title="1">{
+
+        // If list is empty, there is nothing to delete
+        if s.IsEmpty() </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+
+        // If there is only one element in the list, then set head to nil
+        <span class="cov8" title="1">if s.Length() == 1 </span><span class="cov8" title="1">{
+                node := s.head
+                s.head = nil
+                s.decrementLength()
+                return node
+        }</span>
+
+        // If the list has more than 1 node, traverse to the penultimate node in the list.
+        <span class="cov8" title="1">node := s.head
+        count := 1
+
+        for </span><span class="cov8" title="1">{
+                if count == s.Length()-1 </span><span class="cov8" title="1">{
+                        break</span>
+                }
+                <span class="cov8" title="1">node = node.next
+                count++</span>
+        }
+
+        <span class="cov8" title="1">deletedNode := node.next
+        node.next = nil
+        s.decrementLength()
+        return deletedNode</span>
+}
+
+// DeleteAtBeginning removes the node that head points to and returns it.
+// Returns nil if list is empty.
+func (s *Single) DeleteAtBeginning() *Node <span class="cov8" title="1">{
+        if s.IsEmpty() </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+
+        // If there is only one element in the list, then set head to nil
+        <span class="cov8" title="1">if s.Length() == 1 </span><span class="cov8" title="1">{
+                node := s.head
+                s.head = nil
+                s.decrementLength()
+                return node
+        }</span>
+
+        // If more than 1 node exists
+        <span class="cov8" title="1">node := s.head
+        s.head = node.next
+        node.next = nil
+        s.decrementLength()
+        return node</span>
+}
+
+// DeleteAtPosition removes the node at a given position and returns the node.
+// Sets the error, if invalid position is used or if list is empty.
+func (s *Single) DeleteAtPosition(position int) (*Node, error) <span class="cov8" title="1">{
+
+        if position &gt; s.Length() </span><span class="cov8" title="1">{
+                return nil, errors.New("invalid position, exceeded length of the list")
+        }</span>
+
+        <span class="cov8" title="1">if position == 1 </span><span class="cov8" title="1">{
+                node := s.DeleteAtBeginning()
+                return node, nil
+        }</span>
+
+        // traverse to the node that is before to the specified position
+        <span class="cov8" title="1">node := s.head
+        count := 1
+        for </span><span class="cov8" title="1">{
+                if count == position-1 </span><span class="cov8" title="1">{
+                        break</span>
+                }
+                <span class="cov8" title="1">node = node.next
+                count++</span>
+        }
+
+        <span class="cov8" title="1">nodeBeforePosition := node
+        nodeAtPosition := nodeBeforePosition.next
+        nodeAfterPosition := nodeAtPosition.next
+
+        nodeBeforePosition.next = nodeAfterPosition
+        nodeAtPosition.next = nil
+        s.decrementLength()
+
+        return nodeAtPosition, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package sorting
+
+import (
+        "github.com/codelabs/gobank/lib/v1/utils"
+        "log/slog"
+)
+
+// BubbleSort is the simplest sorting algorithm that works by repeated swapping the adjacent elements if they are in
+// the wrong order.
+func BubbleSort[V int | float64](list []V) <span class="cov8" title="1">{
+
+        n := len(list)
+        slog.Info("list size", "size", n)
+
+        // swapCounter tracks number of swaps performed.
+        swapCounter := 0
+
+        for i := 0; i &lt; n-1; i++ </span><span class="cov8" title="1">{
+
+                swapped := false
+                scanSize := n - 1 - i
+                slog.Debug("scan size", "scanSize", scanSize)
+
+                for j := 0; j &lt; scanSize; j++ </span><span class="cov8" title="1">{
+
+                        if list[j] &gt; list[j+1] </span><span class="cov8" title="1">{
+
+                                utils.Swap(&amp;list[j], &amp;list[j+1])
+                                swapCounter++
+                                swapped = true
+                        }</span>
+                }
+
+                <span class="cov8" title="1">if !swapped </span><span class="cov8" title="1">{
+                        break</span>
+                }
+        }
+
+        <span class="cov8" title="1">slog.Debug("num swaps", "swapCount", swapCounter)
+
+        if swapCounter == 0 </span><span class="cov8" title="1">{
+                slog.Warn("already sorted")
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package sorting
+
+import (
+        "log/slog"
+)
+
+// InsertionSort is a simple sorting algorithm that works similar to the way you sort playing cards in your hands.
+// The array is virtually split into a sorted and an unsorted part.
+// Values from the unsorted part are picked and placed at the correct position in the sorted part.
+func InsertionSort(list []int) <span class="cov8" title="1">{
+
+        n := len(list)
+        slog.Debug("", "listSize", n)
+        slog.Debug("Before Sort", "list", list)
+
+        for i := 1; i &lt; n; i++ </span><span class="cov8" title="1">{
+
+                key := list[i]
+                slog.Debug("", "i", i, "key", key)
+
+                for j := i - 1; j &gt;= 0; j-- </span><span class="cov8" title="1">{
+                        if list[j] &gt; key </span><span class="cov8" title="1">{
+                                slog.Debug("greater than key found", "j", j)
+                                list[j+1] = list[j]
+                                list[j] = key
+                        }</span>
+                }
+        }
+
+        <span class="cov8" title="1">slog.Debug("After Sort", "list", list)</span>
+}
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package sorting
+
+import (
+        "fmt"
+        "github.com/codelabs/gobank/lib/v1/utils"
+        "log/slog"
+)
+
+// SelectionSort ...
+func SelectionSort(list []int) <span class="cov8" title="1">{
+
+        slog.Info("Before Sort", "list", list)
+        n := len(list)
+
+        for i := 0; i &lt; n-1; i++ </span><span class="cov8" title="1">{
+
+                // Controls the starting point for the sublist
+                start := i
+                // Assuming the smallest item is at beginning of the sublist
+                minItem := list[start]
+                // Position or index of the smallest element found.
+                position := start
+
+                // Finding the minimum item from the sublist, with its position
+                for j := start + 1; j &lt; n; j++ </span><span class="cov8" title="1">{
+                        if minItem &gt; list[j] </span><span class="cov8" title="1">{
+                                minItem = list[j]
+                                position = j
+                        }</span>
+                }
+
+                <span class="cov8" title="1">utils.Swap(&amp;list[start], &amp;list[position])
+
+                iteration := fmt.Sprintf("iteration-%d", i+1)
+                slog.Debug(iteration, "min", minItem, "pos", position, "list", list)</span>
+        }
+
+        <span class="cov8" title="1">slog.Info("After Sort", "list", list)</span>
+}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package utils
+
+// Swap exchanges values between two items.
+func Swap[V int | float64 | string](i, j *V) <span class="cov8" title="1">{
+        temp := *i
+        *i = *j
+        *j = temp
+}</span>
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
